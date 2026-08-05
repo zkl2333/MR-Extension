@@ -6,7 +6,9 @@ import { defaultSiteSetting } from "@/constant/constant";
 
 const getAuthData = () => {
   const store = useStore();
-  return store.authData;
+  if (store.authData?.baseUrl) return store.authData;
+  if (store.instances.length > 0) return store.instances[0];
+  return { baseUrl: "", accessKey: "" };
 };
 
 export const getSitesConfig = async () => {

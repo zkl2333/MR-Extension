@@ -3,6 +3,11 @@ export interface AuthData {
   accessKey: string;
 }
 
+export interface MRInstance {
+  baseUrl: string;
+  accessKey: string;
+}
+
 export interface Userinfo {
   id: number;
   gmt_modified: string;

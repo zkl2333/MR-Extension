@@ -4,12 +4,18 @@ import { ref } from "vue";
 
 // 获取本地存储的数据
 const setAuthData = async (store: Store) => {
-  const { baseUrl, accessKey } = await chrome.storage.sync.get(["baseUrl", "accessKey"]);
-  if (!baseUrl || !accessKey) return;
-  store.authData = { baseUrl, accessKey };
-  const [res] = await getMyAccount();
-  if (res) {
-    store.userInfo = res;
+  const { baseUrl, accessKey, instances } = await chrome.storage.sync.get(["baseUrl", "accessKey", "instances"]);
+  if (baseUrl && accessKey) {
+    store.authData = { baseUrl, accessKey };
+  }
+  if (instances && Array.isArray(instances)) {
+    store.instances = instances;
+  }
+  if (store.authData || store.instances.length > 0) {
+    const [res] = await getMyAccount();
+    if (res) {
+      store.userInfo = res;
+    }
   }
 };
 
