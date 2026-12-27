@@ -1,5 +1,8 @@
 # MR-Extension
 
+> [!NOTE]
+> 本项目已归档，不再维护。欢迎移步关注 [MovieClaw](https://github.com/movieclaw/MovieClaw) · [movieclaw.io](https://movieclaw.io)。
+
 MR-Extension 是一个浏览器插件，适用于 Movie Bot。
 
 ## 功能
